@@ -42,6 +42,8 @@ A:
 2. Q1 is summed per year to get a total flow in each year of the model time series = Q2
 3. Q2 is divided by 365 to get the average daily flow rate = Q3  
 
+Example: the Fazon watershed is POU_ID = DrainageID = 200 which is the equivalent TopnetID = 125 (see DrainageID.txt file in the modelrun folder for this ID map). This corresponds to “Drainage 125” in “annual_mean_recharge_mm” (and similar text files), so the annual mean recharge for Fazon is X mm.  Recharge in the Nooksack watershed sub-basins range from 20-60 inches/year as simulated by the Topnet-WM model with distributed gridded hydrometeorology (6 sq km grid cells). Bertrand Creek climate data is interpolated from local observations and ranges from 30-40 inches/year. [NEED TO UPDATE THESE NUMBERS]
+
 **Question 3: How does the surface model get recharge depth from irrigated area and depth from non-irrigated area?** 
 
 A: Recharge to the saturated zone (rd) and upwelling (r3) are calculated in soil
