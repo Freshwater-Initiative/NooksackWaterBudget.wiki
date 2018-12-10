@@ -4,7 +4,38 @@
 
 **Q: Does return flow from non-irrigation get calculated outside of the return flow internal loop?**
 
-A: 
+A:  Answering this question requires identifying the components of “Topnet Return Flows” (see the Lower Nooksack Water Budget Report Figure 23 components).
+
+A loop over all users between lines 1183 and 1189 in calcts()  [calv46sn.cpp](https://github.com/Freshwater-Initiative/NooksackWaterBudget/blob/master/calv46sn.cpp)
+aggregates return flow in daily, monthly, and annual return flow arrays. Each
+array element is for a specific drainage which may include several users and all
+types of return flow.
+
+The subroutine call sequence for return flows is calcts() -> Watermgmt() ->
+AllocateWaterToUsers() ->  PropagateWaterViaUser(). Writing return flow output in
+calcts() is done just after a call to Watermgmt().
+
+During the zeroth timestep, code on lines 479 through 488 identify return flows
+to groundwater. That information is saved in a static variable and used on line
+566 to modify elements of the groundwater_to_take array. With two exceptions,
+all flows in the 1931 to 2016 Bertrand Creek test run are identified as returns
+to groundwater. The two flow exceptions are empty (zero volume).
+
+Within PropagateWaterViaUser(), user return flow in fractional units (0 to 1) is
+calculated  in the loop starting on line 61 in and set on either line 89 or line
+121.  In the next loop starting on line 127,  return flow volumes are found on
+line 129 and set to the appropriate element in a user link structure on line
+140. Also in that loop, reservoirs and users are linked in a separate ReturnFlow
+table.
+
+The relative fractions of sprinkler and drip irrigation corresponding to the
+diagram in Figure 23 are used to determine the fraction that bypasses the
+vegetation canopy for evapotranspiration calculation. The variable fsprinkler
+(=Sp[20,:]), set on line 181 in topmod() (topmoddgt_v7.cpp), is the sprinkler
+fraction. See lines 335 through 338 for the use of fsprinkler.
+
+Figure 23 is an abstract representation of what TopNet does, not of how the code
+accomplishes it.
 
 **Q: How do user withdrawals get aggregated? for parameters such as recharge (R1), upwelling (R3), return flow, and commercial/municipal/industrial water users?**
 
@@ -15,7 +46,16 @@ A:
 
 **Q: How does the surface model get recharge depth from irrigated area and depth from non-irrigated area?** 
 
-A: 
+A: Recharge to the saturated zone (rd) and upwelling (r3) are calculated in soil
+[topmoddgt_v7.cpp](https://github.com/Freshwater-Initiative/NooksackWaterBudget/blob/master/topmoddgt_v7.cpp), called at line 358 in topmod(). In soil(), the relevant
+lines are 792,785 or 799, and 829 for recharge, and lines 807 or 811 for
+upwelling. Calls to  topmod() are for each timestep, for each subbasin, for the
+irrigated fraction and for the non-irrigated fraction, and for natural, tile,
+and ditch drainage.
+
+Although it is possible to separate recharge and upwelling into irrigation and 
+drainage-type subcategories, currently those subcategories are aggregated for 
+each subbasin.
 
 **Q: How do you aggregate the recharge for all users per drainage? What corresponding areas are used for recharge from different water uses?**
 
