@@ -1,8 +1,6 @@
-[To do Project description]
+## Q&A on surface-groundwater model coupling with Topnet-WM and Modflow:
 
-## Q&A on model coupling:
-
-**Q: Does return flow from non-irrigation get calculated outside of the return flow internal loop?**
+**Question 1: Does return flow from non-irrigation get calculated outside of the return flow internal loop?**
 
 A:  Answering this question requires identifying the components of “Topnet Return Flows” (see the Lower Nooksack Water Budget Report Figure 23 components).
 
@@ -37,14 +35,14 @@ fraction. See lines 335 through 338 for the use of fsprinkler.
 Figure 23 is an abstract representation of what TopNet does, not of how the code
 accomplishes it.
 
-**Q: How do user withdrawals get aggregated? for parameters such as recharge (R1), upwelling (R3), return flow, and commercial/municipal/industrial water users?**
+**Question 2: How do user withdrawals get aggregated? for parameters such as recharge (R1), upwelling (R3), return flow, and commercial/municipal/industrial water users?**
 
 A: 
 1. Each user has a volume of withdrawal per day, or flow rate = Q1
 2. Q1 is summed per year to get a total flow in each year of the model time series = Q2
 3. Q2 is divided by 365 to get the average daily flow rate = Q3  
 
-**Q: How does the surface model get recharge depth from irrigated area and depth from non-irrigated area?** 
+**Question 3: How does the surface model get recharge depth from irrigated area and depth from non-irrigated area?** 
 
 A: Recharge to the saturated zone (rd) and upwelling (r3) are calculated in soil
 [topmoddgt_v7.cpp](https://github.com/Freshwater-Initiative/NooksackWaterBudget/blob/master/topmoddgt_v7.cpp), called at line 358 in topmod(). In soil(), the relevant
@@ -57,22 +55,22 @@ Although it is possible to separate recharge and upwelling into irrigation and
 drainage-type subcategories, currently those subcategories are aggregated for 
 each subbasin.
 
-**Q: How do you aggregate the recharge for all users per drainage? What corresponding areas are used for recharge from different water uses?**
+**Question 4: How do you aggregate the recharge for all users per drainage? What corresponding areas are used for recharge from different water uses?**
 
 A: 
 
-**Q: How is volume calculated? Which lines of code and which files?** 
+**Question 5: How is volume calculated? Which lines of code and which files?** 
 
 A:
 
-**Q: How is depth calculated? Which fractional areas are used?** 
+**Question 6: How is depth calculated? Which fractional areas are used?** 
 
 A:
 
-**Q: Where are the shapefiles used for each type of water users? How do I access and update that data?** 
+**Question 7: Where are the shapefiles used for each type of water users? How do I access and update that data?** 
 
 A: 
 
-**Q: How do you know the code is correct?** 
+**Question 8: How do you know the code is correct?** 
 
 A: [compare Fortran and C code; compare daily average ouputs to the the annual sum or recharge]
