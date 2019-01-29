@@ -2,7 +2,7 @@ Welcome to the NooksackWaterBudget wiki!
  
 Here are links to the modeling projects contributing code, data, or analysis of the Nooksack watershed: 
 
-[Topnet-WM code development for Surface-Groundwater model coupling](https://github.com/Freshwater-Initiative/NooksackWaterBudget/wiki/Nooksack-Tribe-Air-Temperature-Data)
+[Topnet-WM code development for Surface-Groundwater model coupling](https://github.com/Freshwater-Initiative/NooksackWaterBudget/)
 
 [Nooksack Tribe Air Temperature Data for improving DHSVM predictions of high elevation precipitation, snowmelt, and glacier dynamics](https://github.com/Freshwater-Initiative/NooksackWaterBudget/wiki/Nooksack-Tribe-Air-Temperature-Data)
 
