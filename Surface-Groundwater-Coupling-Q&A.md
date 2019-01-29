@@ -76,3 +76,11 @@ A:
 **Question 8: How do you know the code is correct?** 
 
 A: [compare Fortran and C code; compare daily average ouputs to the the annual sum or recharge]
+
+**Question 8: Does annual average recharge output from Topnet model represent the recharge after artificial drainage flows have been removed in each timestep? 
+
+A: YES.  Recharge + artificial drainage outputs would be an estimate of the basin recharge without tiles and ditch drains.
+
+**Question 9: Does annual average recharge output from Topnet model represent the recharge after return flows have been removed in each timestep?  
+
+A: YES.  Return flows are calculated as a fraction of the user withdrawals in each timestep.  The return flow gets added to the groundwater saturated zone. 
