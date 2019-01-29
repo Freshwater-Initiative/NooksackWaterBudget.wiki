@@ -80,6 +80,14 @@ A: [compare Fortran and C code; compare daily average ouputs to the the annual s
 **Question 8: Does annual average recharge output from Topnet model represent the recharge after artificial drainage flows have been removed in each timestep? 
 
 A: YES.  Recharge + artificial drainage outputs would be an estimate of the basin recharge without tiles and ditch drains.
+Recharge output does not include artificial drainage.
+
+Details:
+"r1" is updated on line 338 in topmod() in the topmoddgt_v7.cpp file. It is added to "sumr1" on line 340 and returned from topmod() but not used. Instead, on line 351 it is adjusted, i.e. line 351: r2 = r1 - ud;   // Net forcing on the soil zone.
+
+Actual recharge is calculated and returned as rd in a subsequent call to soil() using r2. A code comment there identifies rd as "recharge to saturated zone". A comment in soil() on line 793 clarifies the role of artificial drainage: "/ 12-jan-2005 DGT  6/28/05 Drainage does not go to sat store".
+
+After rd is returned from soil(), "recharge", the variable that is ultimately printed is multiplied by a unit conversion factor on line 360. Printing happens back in calcts() on line 1202 near the end of the timestep loop.
 
 **Question 9: Does annual average recharge output from Topnet model represent the recharge after return flows have been removed in each timestep?  
 
