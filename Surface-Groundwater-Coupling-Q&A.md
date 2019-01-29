@@ -77,7 +77,7 @@ A:
 
 A: [compare Fortran and C code; compare daily average ouputs to the the annual sum or recharge]
 
-**Question 8: Does annual average recharge output from Topnet model represent the recharge after artificial drainage flows have been removed in each timestep? 
+**Question 8: Does annual average recharge output from Topnet model represent the recharge after artificial drainage flows have been removed in each timestep?**
 
 A: YES.  Recharge + artificial drainage outputs would be an estimate of the basin recharge without tiles and ditch drains.
 Recharge output does not include artificial drainage.
