@@ -20,9 +20,14 @@ See Waterhackweek Curriculum
 
 ## Certificate Program - Mixed Online and Waterhackweek 
 
-Informatics for Environmental Decision-
+Environmental Informatics
+
 [Foundations of Databases](https://www.pce.uw.edu/courses/foundations-of-databases) 
+
 [Foundations of Programming (Python)](https://www.pce.uw.edu/courses/foundations-of-programming-python)
+
 [Data Analysis and Visualization Essentials]
+
 [Hydroinformatics]or [Geoinformatics] or [Geohealth informatics] or [Climate informatics]
+
 [Project based work in Civil Digital Infrastructure = Waterhackweek or Geohackweek or Oceanhackweek]
