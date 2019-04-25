@@ -2,7 +2,7 @@
 
 Introduction to Civil Digital Infrastructure
 
-Python
+Python, Markdown, and Open Source Tools
 
 Github
 
